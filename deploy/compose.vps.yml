@@ -10,14 +10,14 @@ x-env: &env
   CLASHY_ER_VALIDATOR: MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo
   CLASHY_TREASURY: 6scuHRcpMBH2ayxvvu32iw1TStwPjEQwDegXxP9VHV3n
   CLASHY_USDC_MINT: 8Jb66CfujsctN5VuoqJWBjhQcz2G7MZAtszgAziJEXiN
-  CLASHY_APP_ORIGIN: https://play.clashy.fun
+  CLASHY_APP_ORIGIN: https://play.clashy.fun,https://clashy-play.vercel.app
 services:
   social:
     build: { context: ., dockerfile: server/Dockerfile }
     environment:
       CLASHY_ENV: devnet
       CLASHY_TRUST_PROXY: "1"
-      CLASHY_APP_ORIGIN: https://play.clashy.fun
+      CLASHY_APP_ORIGIN: https://play.clashy.fun,https://clashy-play.vercel.app
     env_file: [.env.devnet]
     volumes: [social-data:/data]
     networks: [default, coolify]
