@@ -49,7 +49,8 @@ are scored on the rollup and Ben is paid 9.70 USDC. Then they team up as a squad
 squad chat and play the arena. Every app shot is a live recording on Solana devnet and MagicBlock's TEE rollup on
 Nov 27, 2026, made in iOS Simulators running the Clashy web app from the home screen with fresh test wallets. The
 transaction trails are in [`chain/evidence/`](chain/evidence/) (`devnet-proof-nov27-ios-duel2.txt` is the clash). The
-film's end card shows "Download APK: coming soon"; it was cut before the APK was published later that day.
+end card was re-rendered on Nov 29 to say the Android APK is out (it was published after the film was cut); nothing
+else in the cut changed.
 
 ## Three ways to play
 

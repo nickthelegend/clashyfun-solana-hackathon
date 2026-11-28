@@ -94,11 +94,10 @@ images the form accepts.
 | Live link | https://play.clashy.fun |
 | Landing and Android APK | https://clashy.fun · https://clashy.fun/download |
 
-- **Video:** `docs/media/clashy-dev3pack.mp4` is the 2:16 cut of the demo film (1080p, H.264 + AAC, 16 MB),
-  re-encoded from `clashy-x-short.mp4` with its content and length unchanged. `NICK:` you can swap in a YouTube or
+- **Video:** `docs/media/clashy-dev3pack.mp4` is the 2:16 cut of the demo film (1080p, H.264 + AAC, 17 MB): the X
+  cut with only its end card re-rendered on Nov 29 (APK "out now" and clashy.fun/download). `NICK:` you can swap in a YouTube or
   Drive link of the same file if the form wants a streaming link. The full 5:27 film (`docs/media/clashy-demo.mp4`) is
-  over the limit; use it only as an extended cut, never as the submission video. The film's end card says "Download
-  APK: coming soon"; the APK was published later on Nov 27.
+  over the limit; use it only as an extended cut, never as the submission video.
 - **Live link:** `play.clashy.fun` was being brought online on Nov 28 and had no DNS record when this draft was
   written. `NICK:` open it before you submit. If it is not up, use https://clashy.fun as the live link and say the APK
   is on its `/download` page.
