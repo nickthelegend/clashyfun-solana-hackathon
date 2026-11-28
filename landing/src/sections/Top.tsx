@@ -26,7 +26,7 @@ export function TopNav({ base = '' }: { base?: string }) {
             </a>
           ))}
         </nav>
-        <a className="btn btn-white btn-sm" href="https://play.clashy.fun">
+        <a className="btn btn-white btn-sm" href="https://clashy-play.vercel.app">
           Play free
         </a>
       </div>
@@ -60,7 +60,7 @@ export function FloatNav() {
           {l}
         </a>
       ))}
-      <a href="https://play.clashy.fun" className="floatnav-cta">
+      <a href="https://clashy-play.vercel.app" className="floatnav-cta">
         Play free
       </a>
     </motion.nav>
@@ -100,7 +100,7 @@ export function Hero() {
           150+ games on live prices. Clashes and squad wars run on Solana devnet with test USDC; real money comes later.
         </motion.p>
         <motion.div className="hero-ctas" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}>
-          <a className="btn btn-primary" href="https://play.clashy.fun">
+          <a className="btn btn-primary" href="https://clashy-play.vercel.app">
             Play free
             <span className="arrow" aria-hidden="true">
               →
