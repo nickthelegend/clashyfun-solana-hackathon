@@ -1,0 +1,82 @@
+# Clashy devnet backend on the hackathon VPS, behind Coolify's Traefik (HTTPS via Let's Encrypt).
+# Keys are generated on this server into ./keys (mode 600) and never leave it. Secrets live in .env.devnet (mode 600).
+name: clashy
+x-env: &env
+  CLASHY_NET: devnet
+  CLASHY_ENV: devnet
+  CLASHY_LOCAL: "0"
+  CLASHY_BASE: https://rpc.magicblock.app/devnet
+  CLASHY_ER: https://devnet-tee.magicblock.app
+  CLASHY_ER_VALIDATOR: MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo
+  CLASHY_TREASURY: 6scuHRcpMBH2ayxvvu32iw1TStwPjEQwDegXxP9VHV3n
+  CLASHY_USDC_MINT: 8Jb66CfujsctN5VuoqJWBjhQcz2G7MZAtszgAziJEXiN
+  CLASHY_APP_ORIGIN: https://play.clashy.fun
+services:
+  social:
+    build: { context: ., dockerfile: server/Dockerfile }
+    environment:
+      CLASHY_ENV: devnet
+      CLASHY_TRUST_PROXY: "1"
+      CLASHY_APP_ORIGIN: https://play.clashy.fun
+    env_file: [.env.devnet]
+    volumes: [social-data:/data]
+    networks: [default, coolify]
+    restart: unless-stopped
+    mem_limit: 160m
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.hk-clashy-social.rule=Host(`clashy-social.201-18-198-162.sslip.io`)
+      - traefik.http.routers.hk-clashy-social.entrypoints=https
+      - traefik.http.routers.hk-clashy-social.tls=true
+      - traefik.http.routers.hk-clashy-social.tls.certresolver=letsencrypt
+      - traefik.http.services.hk-clashy-social.loadbalancer.server.port=8791
+  relay:
+    build: { context: ., dockerfile: chain/Dockerfile }
+    image: clashy-chain-services
+    command: ["npx", "tsx", "scripts/sponsor.ts"]
+    environment:
+      <<: *env
+      CLASHY_ROLE: relay
+      CLASHY_RELAY_BIND: 0.0.0.0
+      CLASHY_SPONSOR: /keys/sponsor.json
+      CLASHY_FAUCET: /keys/faucet.json
+    env_file: [.env.devnet]
+    volumes: ["./keys:/keys:ro"]
+    networks: [default, coolify]
+    restart: unless-stopped
+    mem_limit: 320m
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.hk-clashy-relay.rule=Host(`clashy-relay.201-18-198-162.sslip.io`)
+      - traefik.http.routers.hk-clashy-relay.entrypoints=https
+      - traefik.http.routers.hk-clashy-relay.tls=true
+      - traefik.http.routers.hk-clashy-relay.tls.certresolver=letsencrypt
+      - traefik.http.services.hk-clashy-relay.loadbalancer.server.port=8790
+  crank:
+    image: clashy-chain-services
+    depends_on: [relay]
+    command: ["npx", "tsx", "scripts/crank.ts"]
+    environment:
+      <<: *env
+      CLASHY_ROLE: crank
+      CLASHY_CRANK: /keys/crank.json
+    volumes: ["./keys:/keys:ro"]
+    restart: unless-stopped
+    mem_limit: 320m
+  indexer:
+    image: clashy-chain-services
+    depends_on: [relay, social]
+    command: ["npx", "tsx", "scripts/indexer.ts"]
+    environment:
+      <<: *env
+      CLASHY_SOCIAL: http://social:8791
+    env_file: [.env.devnet]
+    restart: unless-stopped
+    mem_limit: 256m
+volumes:
+  social-data:
+networks:
+  coolify:
+    external: true
