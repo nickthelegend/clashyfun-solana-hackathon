@@ -91,16 +91,17 @@ images the form accepts.
 |---|---|
 | Demo video (2:16, under the 3-minute limit) | https://github.com/nickthelegend/clashyfun-solana-hackathon/blob/main/docs/media/clashy-dev3pack.mp4 |
 | Repository (public, MIT) | https://github.com/nickthelegend/clashyfun-solana-hackathon |
-| Live link | https://play.clashy.fun |
+| Live link | https://clashy-play.vercel.app (or https://play.clashy.fun once its DNS record is added) |
 | Landing and Android APK | https://clashy.fun · https://clashy.fun/download |
 
 - **Video:** `docs/media/clashy-dev3pack.mp4` is the 2:16 cut of the demo film (1080p, H.264 + AAC, 17 MB): the X
   cut with only its end card re-rendered on Nov 29 (APK "out now" and clashy.fun/download). `NICK:` you can swap in a YouTube or
   Drive link of the same file if the form wants a streaming link. The full 5:27 film (`docs/media/clashy-demo.mp4`) is
   over the limit; use it only as an extended cut, never as the submission video.
-- **Live link:** `play.clashy.fun` was being brought online on Nov 28 and had no DNS record when this draft was
-  written. `NICK:` open it before you submit. If it is not up, use https://clashy.fun as the live link and say the APK
-  is on its `/download` page.
+- **Live link:** https://clashy-play.vercel.app is live (checked Nov 29): the web app, with the relay and chat server
+  answering it and Privy sign-in opening. `play.clashy.fun` still needs two DNS records at Hostinger (`NICK:` CNAME
+  `play` → `cname.vercel-dns.com`, TXT `_vercel` → `vc-domain-verify=play.clashy.fun,f454c3fab03175b05da9`). Once it
+  loads, you can use it as the live link instead. Sign in once yourself before you submit.
 
 ---
 
