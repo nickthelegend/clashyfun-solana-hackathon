@@ -120,7 +120,7 @@ export function Join() {
 }
 
 // tab.markets' gridded dark footer with coloured shapes, as clay objects in grid cells
-export function Footer() {
+export function Footer({ base = '' }: { base?: string }) {
   const art: [number, number, string][] = [
     [4, 1, 'tile-duel'],
     [9, 1, 'crown'],
@@ -142,12 +142,12 @@ export function Footer() {
           <div>
             <span className="label">Play</span>
             <a href="https://play.clashy.fun">Play free</a>
-            <a href="#arena">Arena (free)</a>
-            <a href="#how">How it works</a>
+            <a href={base + '#arena'}>Arena (free)</a>
+            <a href={base + '#how'}>How it works</a>
           </div>
           <div>
             <span className="label">Learn</span>
-            <a href="#features-rail">Features</a>
+            <a href={base + '#features-rail'}>Features</a>
             <a href="https://docs.magicblock.gg" target="_blank" rel="noreferrer">
               MagicBlock ↗
             </a>
