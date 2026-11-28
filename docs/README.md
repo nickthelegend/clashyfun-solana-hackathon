@@ -20,18 +20,20 @@ Where each feature lives in the code, and how it is proven: **[FEATURES.md](FEAT
 
 | Platform | Status |
 |---|---|
-| Web app | Runs in any browser. It is the same Expo app exported for web, with a desktop layout on wide screens. Sign-in with Privy (email or Google). Not hosted yet: `clashy.fun` is a parked page |
+| Web app | Runs in any browser. It is the same Expo app exported for web, with a desktop layout on wide screens. Sign-in with Privy (email or Google). The landing page is live at `clashy.fun` (checked Nov 28); the hosted app at `play.clashy.fun` is being brought online on Nov 28 (no DNS record yet when checked) |
 | iOS | Same Expo codebase. The native iOS project is generated locally with `npx expo run:ios` and is gitignored, so it is not in the repo. A native Release build ran once on an iOS Simulator (it needed the Web Crypto polyfill, `app/src/polyfill.ts`). The demo film uses the web app instead: the Clashy web app (devnet build) added to the iOS home screen in iOS Simulators, with device test wallets on devnet (no Privy there) |
-| Android | Same Expo codebase; `app/app.json` names the package `fun.clashy.app`. No Android build has been made or run yet |
+| Android | Same Expo codebase; `app/app.json` names the package `fun.clashy.app`. A devnet beta APK (118 MB) is published as the GitHub release [`v0.1.0-devnet-beta`](https://github.com/nickthelegend/clashy/releases/tag/v0.1.0-devnet-beta) (Nov 27) and linked from `clashy.fun/download` |
 | App Store, Google Play, Solana dApp Store | Coming soon. Nothing has been submitted to any store |
 
-There is no APK or IPA in the repo.
+There is no APK or IPA in the repo itself.
 
 ## Every doc
 
 | Doc | What it is |
 |---|---|
-| [../README.md](../README.md) | The project: modes, MagicBlock proof table, devnet deployment, how to run |
+| [../README.md](../README.md) | The front page: demo video, visual tour, MagicBlock proof table, tests, built before vs during Dev3pack, quickstart |
+| [TECHNICAL.md](TECHNICAL.md) | The full technical README (the front page until Nov 28): every mode, the devnet deployment and runs, architecture, how to run, the Solana Blitz v10 before/after kickoff table |
+| [../HACKATHON_SUBMISSION_FORM-dev3pack.md](../HACKATHON_SUBMISSION_FORM-dev3pack.md) | Paste-ready draft for the Dev3pack Global Hackathon form |
 | [FEATURES.md](FEATURES.md) | Every feature, the file it lives in and the test, log or devnet transaction that proves it |
 | [MAGICBLOCK.md](MAGICBLOCK.md) | Each MagicBlock piece (delegation, VRF, TEE picks, cranks, oracle, Magic Actions, keeper, session keys), its code and its tests |
 | [DEVNET.md](DEVNET.md) | What is deployed on devnet, the upgrades, what was tested there and how to run the backend against it |
@@ -54,7 +56,7 @@ There is no APK or IPA in the repo.
 | [LAUNCH-PLAN.md](LAUNCH-PLAN.md) | Planning document, not a status report |
 | [TEST_PLAN.md](TEST_PLAN.md) | Planning document: a browser test plan, not a record of runs |
 
-Media: [`media/clashy-demo.mp4`](media/clashy-demo.mp4) (the demo film) and [`screens/`](screens/) (app screenshots,
+Media: [`media/clashy-dev3pack.mp4`](media/clashy-dev3pack.mp4) (the 2:16 Dev3pack demo), [`media/clashy-demo.mp4`](media/clashy-demo.mp4) (the full 5:27 demo film), [`readme/`](readme/) (the README's stills and loops, cut from the film) and [`screens/`](screens/) (app screenshots,
 Nov 17 to 21).
 
 ## Evidence
