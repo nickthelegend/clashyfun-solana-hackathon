@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://clashy-play.vercel.app">Play in the browser</a></b> &nbsp;·&nbsp;
+  <b><a href="https://play.clashy.fun">Play in the browser</a></b> &nbsp;·&nbsp;
   <b><a href="https://clashy.fun/download">Android APK</a></b> &nbsp;·&nbsp;
   <b><a href="https://clashy.fun">clashy.fun</a></b> &nbsp;·&nbsp;
   <a href="#watch-the-demo">Demo video</a> &nbsp;·&nbsp;
@@ -29,9 +29,8 @@
 
 > **Everything here runs on Solana devnet with test USDC. No real money moves anywhere.** The APK is a devnet beta
 > (GitHub release [`v0.1.0-devnet-beta`](https://github.com/nickthelegend/clashy/releases/tag/v0.1.0-devnet-beta),
-> 118 MB). The web app is live at **https://clashy-play.vercel.app** (sign in with email or Google; the relay, crank,
-> chat server and indexer run on a hosted server). `play.clashy.fun` will point to the same app once its DNS record is
-> added.
+> 118 MB). The web app is live at **https://play.clashy.fun** (sign in with email or Google; the relay, crank,
+> chat server and indexer run on a hosted server). The same app also answers at https://clashy-play.vercel.app.
 
 ---
 
@@ -290,7 +289,6 @@ other. Against devnet, the Docker backend and a server deploy: [docs/TECHNICAL.m
   mainnet snapshot.
 - **No store builds.** Nothing is submitted to the App Store, Google Play or the Solana dApp Store. The Android APK is
   a devnet beta from a GitHub release.
-- **`play.clashy.fun`** has no DNS record yet; the same web app is live at https://clashy-play.vercel.app.
 
 ## License
 
