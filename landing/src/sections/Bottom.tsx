@@ -148,6 +148,9 @@ export function Footer({ base = '' }: { base?: string }) {
           <div>
             <span className="label">Learn</span>
             <a href={base + '#features-rail'}>Features</a>
+            <a href="/clashy-whitepaper.pdf" target="_blank" rel="noreferrer">
+              White paper (PDF)
+            </a>
             <a href="https://docs.magicblock.gg" target="_blank" rel="noreferrer">
               MagicBlock ↗
             </a>
