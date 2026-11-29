@@ -7,7 +7,7 @@ import { Footer } from './Bottom'
 
 // /download: the Android APK (a devnet beta build from the GitHub release in apk.json), the web app, and the store
 // plans. The phones show real screens from the app (a live clash and its result, recorded on devnet).
-const WEB = 'https://clashy-play.vercel.app'
+const WEB = 'https://play.clashy.fun'
 
 const STEPS: [string, string, string][] = [
   ['/art/phone-hand.webp', 'Download the APK', `Tap the button on your Android phone, or scan the code from your computer. ${APK_SIZE}.`],

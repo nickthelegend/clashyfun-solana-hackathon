@@ -105,7 +105,7 @@ export function Join() {
         </motion.h2>
         <motion.div className="join-side" {...r}>
           <p>The beta is live in your browser on Solana devnet: 150+ games on live prices, free with practice money. Real-money duels come later, and apps for iOS, Android and the Solana dApp Store are on the way.</p>
-          <a className="btn btn-primary" href="https://clashy-play.vercel.app">
+          <a className="btn btn-primary" href="https://play.clashy.fun">
             Play free
             <span className="arrow" aria-hidden="true">
               →
@@ -141,7 +141,7 @@ export function Footer({ base = '' }: { base?: string }) {
         <div className="foot-links">
           <div>
             <span className="label">Play</span>
-            <a href="https://clashy-play.vercel.app">Play free</a>
+            <a href="https://play.clashy.fun">Play free</a>
             <a href={base + '#arena'}>Arena (free)</a>
             <a href={base + '#how'}>How it works</a>
           </div>
@@ -154,9 +154,9 @@ export function Footer({ base = '' }: { base?: string }) {
           </div>
           <div>
             <span className="label">Legal</span>
-            <a href="https://clashy-play.vercel.app/legal/terms">Terms</a>
-            <a href="https://clashy-play.vercel.app/legal/privacy">Privacy</a>
-            <a href="https://clashy-play.vercel.app/legal/responsible">Responsible play</a>
+            <a href="https://play.clashy.fun/legal/terms">Terms</a>
+            <a href="https://play.clashy.fun/legal/privacy">Privacy</a>
+            <a href="https://play.clashy.fun/legal/responsible">Responsible play</a>
           </div>
         </div>
         <div className="foot-q">
